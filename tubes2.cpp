@@ -11,7 +11,6 @@ string formatRupiah(int n) {
     }
     return s;
 }
-
 /* ===================== PRIMITIVES ===================== */
 void createListParent(ListParent &L) {
     L.first = NULL;
