@@ -5,7 +5,7 @@ int main() {
     createListParent(L);
 
     int choice = -1;
-    int mode;
+    int mode; 
     string id, period;
     Room r;
     Payment p;
