@@ -1,28 +1,25 @@
-#ifndef MLL_H_INCLUDED
-#define MLL_H_INCLUDED
+#ifndef TUBES2_H_INCLUDED
+#define TUBES2_H_INCLUDED
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
-/* ===================== INFO TYPE ===================== */
-// Info Parent: Room
 struct Room {
     string roomID;
     string tenantName;
-    string roomType;   // "AC" / "Non-AC"
+    string roomType;
     int monthlyRent;
 };
 
-// Info Child: Rent Payment
 struct Payment {
-    string period;     // format "MM-YYYY", contoh "01-2027"
+    string period;
     int amountPaid;
-    string method;     // "Cash" / "Transfer"
-    string status;     // "Paid" / "Late" / "Unpaid"
+    string method;
+    string status;
 };
 
-/* ===================== ELEMENT ===================== */
 typedef struct ElmChild *adrChild;
 typedef struct ElmParent *adrParent;
 
@@ -33,43 +30,37 @@ struct ElmChild {
 
 struct ElmParent {
     Room info;
-    adrChild firstChild;   // penghubung ke Child List milik parent ini
+    adrChild firstChild;
     adrParent next;
 };
 
-/* ===================== LIST ===================== */
 struct ListParent {
     adrParent first;
 };
 
-/* ===================== PRIMITIVES ===================== */
 void createListParent(ListParent &L);
 bool isEmptyParent(ListParent L);
 bool isEmptyChild(adrParent P);
 
-/* ===================== PARENT OPERATIONS ===================== */
 adrParent createParent(Room info);
-void insertParent(ListParent &L, adrParent P);          // insert last, ID unik
-bool deleteParent(ListParent &L, string roomID);        // hapus parent + seluruh child-nya
-adrParent findParent(ListParent L, string key);         // cari by Room ID
-adrParent findParentByTenant(ListParent L, string name);// cari by nama penghuni
+void insertParent(ListParent &L, adrParent P);
+bool deleteParent(ListParent &L, string roomID);
+adrParent findParent(ListParent L, string key);
+adrParent findParentByTenant(ListParent L, string name);
 void printParent(ListParent L);
 
-/* ===================== CHILD OPERATIONS ===================== */
 adrChild createChild(Payment info);
-bool insertChild(ListParent L, string roomID, adrChild C);   // insert last pada parent tertentu
-bool deleteChild(ListParent L, string roomID, string period);// hapus child pada parent tertentu
-adrChild findChild(adrParent P, string period);              // cari child by periode
+bool insertChild(ListParent L, string roomID, adrChild C);
+bool deleteChild(ListParent L, string roomID, string period);
+adrChild findChild(adrParent P, string period);
 void printChild(adrParent P);
 
-/* ===================== PRINT ALL ===================== */
 void printAll(ListParent L);
 
-/* ===================== EXTRA FEATURES ===================== */
 int countChild(adrParent P);
 int totalPaid(adrParent P);
-void printRoomsWithArrears(ListParent L);          // kamar dengan status "Late"
-int monthlyIncome(ListParent L, string period);    // rekap pendapatan per periode
+void printRoomsWithArrears(ListParent L);
+int monthlyIncome(ListParent L, string period);
 adrParent roomWithMostPayments(ListParent L);
 
-#endif // MLL_H_INCLUDED
+#endif
