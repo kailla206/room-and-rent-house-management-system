@@ -411,5 +411,5 @@ void insertDummyData(ListParent &L) {
     r.monthlyRent = 1800000;
     insertParent(L, createParent(r));
 
-   cout << "Data sudah siap!" << endl;
+    cout << "Data sudah siap!" << endl;
 }
