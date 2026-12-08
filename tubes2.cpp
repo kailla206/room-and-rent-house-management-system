@@ -1,17 +1,5 @@
 #include "tubes2.h"
 
-string formatRupiah(int n) {
-    string s = to_string(n);
-    int i = (int)s.length() - 3;
-
-    while (i > 0) {
-        s.insert(i, ".");
-        i = i - 3;
-    }
-
-    return s;
-}
-
 void createListParent(ListParent &L) {
     L.first = nullptr;
 }
@@ -41,7 +29,6 @@ adrParent createParent(Room info) {
 void insertParent(ListParent &L, adrParent P) {
     if (findParent(L, P->info.roomID) != nullptr) {
         cout << "Room ID sudah digunakan." << endl;
-        delete P;
         return;
     }
 
@@ -90,10 +77,7 @@ bool deleteParent(ListParent &L, string roomID) {
     while (C != nullptr) {
         adrChild temp = C;
         C = C->next;
-        delete temp;
     }
-
-    delete P;
 
     cout << "Room dan seluruh pembayaran berhasil dihapus." << endl;
     return true;
@@ -142,7 +126,7 @@ void printParent(ListParent L) {
         cout << no << ". Room ID       : " << P->info.roomID << endl;
         cout << "   Tenant       : " << P->info.tenantName << endl;
         cout << "   Tipe         : " << P->info.roomType << endl;
-        cout << "   Harga sewa   : Rp" << formatRupiah(P->info.monthlyRent) << endl;
+        cout << "   Harga sewa   : Rp" << P->info.monthlyRent << endl;
 
         P = P->next;
         no++;
@@ -163,13 +147,11 @@ bool insertChild(ListParent L, string roomID, adrChild C) {
 
     if (P == nullptr) {
         cout << "Room tidak ditemukan. Pembayaran tidak dapat ditambahkan." << endl;
-        delete C;
         return false;
     }
 
     if (findChild(P, C->info.period) != nullptr) {
         cout << "Pembayaran untuk periode tersebut sudah ada." << endl;
-        delete C;
         return false;
     }
 
@@ -221,8 +203,6 @@ bool deleteChild(ListParent L, string roomID, string period) {
         prev->next = C->next;
     }
 
-    delete C;
-
     cout << "Pembayaran berhasil dihapus." << endl;
     return true;
 }
@@ -261,7 +241,7 @@ void printChild(adrParent P) {
 
     while (C != nullptr) {
         cout << no << ". Periode       : " << C->info.period << endl;
-        cout << "   Jumlah bayar : Rp" << formatRupiah(C->info.amountPaid) << endl;
+        cout << "   Jumlah bayar : Rp" << C->info.amountPaid << endl;
         cout << "   Metode       : " << C->info.method << endl;
         cout << "   Status       : " << C->info.status << endl;
 
@@ -285,7 +265,7 @@ void printAll(ListParent L) {
         cout << "Room ID      : " << P->info.roomID << endl;
         cout << "Tenant       : " << P->info.tenantName << endl;
         cout << "Tipe         : " << P->info.roomType << endl;
-        cout << "Harga sewa   : Rp" << formatRupiah(P->info.monthlyRent) << endl;
+        cout << "Harga sewa   : Rp" << P->info.monthlyRent << endl;
         cout << "Riwayat pembayaran:" << endl;
 
         printChild(P);
@@ -408,4 +388,58 @@ adrParent roomWithMostPayments(ListParent L) {
     }
 
     return roomTerbanyak;
+}
+void insertDummyData(ListParent &L) {
+    Room r;
+    Payment p;
+
+    r.roomID = "R001";
+    r.tenantName = "Andi";
+    r.roomType = "AC";
+    r.monthlyRent = 1500000;
+    insertParent(L, createParent(r));
+
+    r.roomID = "R002";
+    r.tenantName = "Budi";
+    r.roomType = "Non-AC";
+    r.monthlyRent = 1200000;
+    insertParent(L, createParent(r));
+
+    r.roomID = "R003";
+    r.tenantName = "Citra";
+    r.roomType = "AC";
+    r.monthlyRent = 1800000;
+    insertParent(L, createParent(r));
+
+    p.period = "01-2026";
+    p.amountPaid = 1500000;
+    p.method = "Transfer";
+    p.status = "Paid";
+    insertChild(L, "R001", createChild(p));
+
+    p.period = "02-2026";
+    p.amountPaid = 1500000;
+    p.method = "Cash";
+    p.status = "Late";
+    insertChild(L, "R001", createChild(p));
+
+    p.period = "01-2026";
+    p.amountPaid = 1200000;
+    p.method = "Transfer";
+    p.status = "Paid";
+    insertChild(L, "R002", createChild(p));
+
+    p.period = "02-2026";
+    p.amountPaid = 1200000;
+    p.method = "Cash";
+    p.status = "Unpaid";
+    insertChild(L, "R002", createChild(p));
+
+    p.period = "01-2026";
+    p.amountPaid = 1800000;
+    p.method = "Transfer";
+    p.status = "Paid";
+    insertChild(L, "R003", createChild(p));
+
+    cout << "Data sudah siap!" << endl;
 }
