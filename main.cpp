@@ -3,6 +3,7 @@
 int main() {
     ListParent L;
     createListParent(L);
+    insertDummyData(L);
 
     int choice = -1;
     int mode;
