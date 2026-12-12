@@ -29,6 +29,7 @@ adrParent createParent(Room info) {
 void insertParent(ListParent &L, adrParent P) {
     if (findParent(L, P->info.roomID) != nullptr) {
         cout << "Room ID sudah digunakan." << endl;
+        delete P;
         return;
     }
 
@@ -36,11 +37,9 @@ void insertParent(ListParent &L, adrParent P) {
         L.first = P;
     } else {
         adrParent Q = L.first;
-
         while (Q->next != nullptr) {
             Q = Q->next;
         }
-
         Q->next = P;
     }
 
@@ -149,11 +148,13 @@ bool insertChild(ListParent L, string roomID, adrChild C) {
 
     if (P == nullptr) {
         cout << "Room tidak ditemukan. Pembayaran tidak dapat ditambahkan." << endl;
+        delete C;
         return false;
     }
 
     if (findChild(P, C->info.period) != nullptr) {
         cout << "Pembayaran untuk periode tersebut sudah ada." << endl;
+        delete C;
         return false;
     }
 
@@ -161,11 +162,9 @@ bool insertChild(ListParent L, string roomID, adrChild C) {
         P->firstChild = C;
     } else {
         adrChild Q = P->firstChild;
-
         while (Q->next != nullptr) {
             Q = Q->next;
         }
-
         Q->next = C;
     }
 
