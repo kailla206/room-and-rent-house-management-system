@@ -413,5 +413,35 @@ void insertDummyData(ListParent &L) {
     r.monthlyRent = 1800000;
     insertParent(L, createParent(r));
 
+    p.period = "01-2027";
+    p.amountPaid = 1500000;
+    p.method = "Transfer";
+    p.status = "Paid";
+    insertChild(L, "R001", createChild(p));
+
+    p.period = "02-2027";
+    p.amountPaid = 1500000;
+    p.method = "Cash";
+    p.status = "Late";
+    insertChild(L, "R001", createChild(p));
+
+    p.period = "01-2027";
+    p.amountPaid = 1200000;
+    p.method = "Cash";
+    p.status = "Paid";
+    insertChild(L, "R002", createChild(p));
+
+    p.period = "01-2027";
+    p.amountPaid = 1800000;
+    p.method = "Transfer";
+    p.status = "Unpaid";
+    insertChild(L, "R003", createChild(p));
+
+    p.period = "02-2027";
+    p.amountPaid = 1800000;
+    p.method = "Transfer";
+    p.status = "Paid";
+    insertChild(L, "R003", createChild(p));
+
     cout << "Data sudah siap!" << endl;
 }
