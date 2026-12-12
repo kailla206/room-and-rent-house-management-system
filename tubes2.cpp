@@ -77,7 +77,9 @@ bool deleteParent(ListParent &L, string roomID) {
     while (C != nullptr) {
         adrChild temp = C;
         C = C->next;
+        delete temp;
     }
+    delete P;
 
     cout << "Room dan seluruh pembayaran berhasil dihapus." << endl;
     return true;
@@ -202,6 +204,7 @@ bool deleteChild(ListParent L, string roomID, string period) {
     } else {
         prev->next = C->next;
     }
+    delete C;
 
     cout << "Pembayaran berhasil dihapus." << endl;
     return true;
