@@ -3,11 +3,9 @@
 void createListParent(ListParent &L) {
     L.first = nullptr;
 }
-
 bool isEmptyParent(ListParent L) {
     return L.first == nullptr;
 }
-
 bool isEmptyChild(adrParent P) {
     if (P == nullptr) {
         return true;
@@ -15,7 +13,6 @@ bool isEmptyChild(adrParent P) {
 
     return P->firstChild == nullptr;
 }
-
 adrParent createParent(Room info) {
     adrParent P = new ElmParent;
 
@@ -25,11 +22,9 @@ adrParent createParent(Room info) {
 
     return P;
 }
-
 void insertParent(ListParent &L, adrParent P) {
     if (findParent(L, P->info.roomID) != nullptr) {
         cout << "Room ID sudah digunakan." << endl;
-        delete P;
         return;
     }
 
@@ -37,15 +32,16 @@ void insertParent(ListParent &L, adrParent P) {
         L.first = P;
     } else {
         adrParent Q = L.first;
+
         while (Q->next != nullptr) {
             Q = Q->next;
         }
+
         Q->next = P;
     }
 
     cout << "Room berhasil ditambahkan." << endl;
 }
-
 bool deleteParent(ListParent &L, string roomID) {
     if (isEmptyParent(L)) {
         cout << "Data room masih kosong." << endl;
@@ -76,14 +72,11 @@ bool deleteParent(ListParent &L, string roomID) {
     while (C != nullptr) {
         adrChild temp = C;
         C = C->next;
-        delete temp;
     }
-    delete P;
 
     cout << "Room dan seluruh pembayaran berhasil dihapus." << endl;
     return true;
 }
-
 adrParent findParent(ListParent L, string key) {
     adrParent P = L.first;
 
@@ -97,7 +90,6 @@ adrParent findParent(ListParent L, string key) {
 
     return nullptr;
 }
-
 adrParent findParentByTenant(ListParent L, string name) {
     adrParent P = L.first;
 
@@ -111,7 +103,6 @@ adrParent findParentByTenant(ListParent L, string name) {
 
     return nullptr;
 }
-
 void printParent(ListParent L) {
     if (isEmptyParent(L)) {
         cout << "Belum ada data room." << endl;
@@ -133,7 +124,6 @@ void printParent(ListParent L) {
         no++;
     }
 }
-
 adrChild createChild(Payment info) {
     adrChild C = new ElmChild;
 
@@ -142,19 +132,16 @@ adrChild createChild(Payment info) {
 
     return C;
 }
-
 bool insertChild(ListParent L, string roomID, adrChild C) {
     adrParent P = findParent(L, roomID);
 
     if (P == nullptr) {
         cout << "Room tidak ditemukan. Pembayaran tidak dapat ditambahkan." << endl;
-        delete C;
         return false;
     }
 
     if (findChild(P, C->info.period) != nullptr) {
         cout << "Pembayaran untuk periode tersebut sudah ada." << endl;
-        delete C;
         return false;
     }
 
@@ -162,16 +149,17 @@ bool insertChild(ListParent L, string roomID, adrChild C) {
         P->firstChild = C;
     } else {
         adrChild Q = P->firstChild;
+
         while (Q->next != nullptr) {
             Q = Q->next;
         }
+
         Q->next = C;
     }
 
     cout << "Pembayaran berhasil ditambahkan." << endl;
     return true;
 }
-
 bool deleteChild(ListParent L, string roomID, string period) {
     adrParent P = findParent(L, roomID);
 
@@ -203,12 +191,10 @@ bool deleteChild(ListParent L, string roomID, string period) {
     } else {
         prev->next = C->next;
     }
-    delete C;
 
     cout << "Pembayaran berhasil dihapus." << endl;
     return true;
 }
-
 adrChild findChild(adrParent P, string period) {
     if (P == nullptr) {
         return nullptr;
@@ -226,7 +212,6 @@ adrChild findChild(adrParent P, string period) {
 
     return nullptr;
 }
-
 void printChild(adrParent P) {
     if (P == nullptr) {
         cout << "Room tidak ditemukan." << endl;
@@ -251,7 +236,6 @@ void printChild(adrParent P) {
         no++;
     }
 }
-
 void printAll(ListParent L) {
     if (isEmptyParent(L)) {
         cout << "Data masih kosong." << endl;
@@ -277,7 +261,6 @@ void printAll(ListParent L) {
         P = P->next;
     }
 }
-
 int countChild(adrParent P) {
     if (P == nullptr) {
         return 0;
@@ -293,7 +276,6 @@ int countChild(adrParent P) {
 
     return jumlah;
 }
-
 int totalPaid(adrParent P) {
     if (P == nullptr) {
         return 0;
@@ -312,7 +294,6 @@ int totalPaid(adrParent P) {
 
     return total;
 }
-
 void printRoomsWithArrears(ListParent L) {
     if (isEmptyParent(L)) {
         cout << "Belum ada data room." << endl;
@@ -351,7 +332,6 @@ void printRoomsWithArrears(ListParent L) {
         cout << "Tidak ada room dengan tunggakan." << endl;
     }
 }
-
 int monthlyIncome(ListParent L, string period) {
     int total = 0;
     adrParent P = L.first;
@@ -368,7 +348,6 @@ int monthlyIncome(ListParent L, string period) {
 
     return total;
 }
-
 adrParent roomWithMostPayments(ListParent L) {
     if (isEmptyParent(L)) {
         return nullptr;
@@ -412,36 +391,6 @@ void insertDummyData(ListParent &L) {
     r.roomType = "AC";
     r.monthlyRent = 1800000;
     insertParent(L, createParent(r));
-
-    p.period = "01-2027";
-    p.amountPaid = 1500000;
-    p.method = "Transfer";
-    p.status = "Paid";
-    insertChild(L, "R001", createChild(p));
-
-    p.period = "02-2027";
-    p.amountPaid = 1500000;
-    p.method = "Cash";
-    p.status = "Late";
-    insertChild(L, "R001", createChild(p));
-
-    p.period = "01-2027";
-    p.amountPaid = 1200000;
-    p.method = "Cash";
-    p.status = "Paid";
-    insertChild(L, "R002", createChild(p));
-
-    p.period = "01-2027";
-    p.amountPaid = 1800000;
-    p.method = "Transfer";
-    p.status = "Unpaid";
-    insertChild(L, "R003", createChild(p));
-
-    p.period = "02-2027";
-    p.amountPaid = 1800000;
-    p.method = "Transfer";
-    p.status = "Paid";
-    insertChild(L, "R003", createChild(p));
 
     cout << "Data sudah siap!" << endl;
 }
