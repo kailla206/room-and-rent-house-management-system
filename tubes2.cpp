@@ -3,7 +3,7 @@
 void createListParent(ListParent &L) {
     L.first = nullptr;
 }
-bool isEmptyParent(ListParent L) {
+bool isEmptyParent(ListParent L) { 
     return L.first == nullptr;
 }
 bool isEmptyChild(adrParent P) {
