@@ -9,7 +9,7 @@ int main() {
     int mode;
     string id, period, nama;
     Room r;
-    Payment p;
+    Payment p; 
     adrParent P;
     adrChild C;
 
