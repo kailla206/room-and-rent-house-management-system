@@ -6,7 +6,7 @@
 
 using namespace std;
 
-typedef struct ElmChild *adrChild;
+typedef struct ElmChild *adrChild; 
 typedef struct ElmParent *adrParent; 
 
 struct Room {
